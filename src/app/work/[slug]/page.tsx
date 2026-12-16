@@ -1,12 +1,14 @@
-import { labs } from "@/content/lab";
-import { TechnicalDecision, Overview } from "@/components/evidence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Architecture } from "@/components/diagram";
+import { Overview, TechnicalDecision } from "@/components/evidence";
+import { Plate } from "@/components/plates";
 import { Stack } from "@/components/shared";
-import { projects, projectBySlug } from "@/content/projects";
 import { diagrams } from "@/content/diagrams";
-import { Schema, base, meta, person } from "@/lib/seo";
+import { labs } from "@/content/lab";
+import { projectBySlug, projects } from "@/content/projects";
+import { base, meta, person, Schema } from "@/lib/seo";
+
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,6 +24,8 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Study(props: Props) {
   const p = await read(props);
+  const index = projects.indexOf(p);
+  const next = projects[(index + 1) % projects.length];
   const url = `${base}/work/${p.slug}`;
   return (
     <article className="study block">
@@ -44,12 +48,18 @@ export default async function Study(props: Props) {
           ].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
         }}
       />
-      <Link href="/work">← All work</Link>
-      <p className="label">
-        {p.industry} / {p.category === "flagship" ? "Case study" : "Supporting project"}
-      </p>
-      <h1>{p.title}</h1>
-      <p className="lead">{p.summary}</p>
+      <div className="opening">
+        <div>
+          <Link href="/work">← All work</Link>
+          <p className="label">
+            0{index + 1} &nbsp; / &nbsp; {p.industry} /{" "}
+            {p.category === "flagship" ? "Case study" : "Supporting project"}
+          </p>
+          <h1>{p.title}</h1>
+          <p className="lead">{p.summary}</p>
+        </div>
+        <Plate index={index} />
+      </div>
       {p.category === "flagship" && <Overview p={p} />}
       <Stack items={p.stack} />
       <div className="reading">
@@ -113,6 +123,10 @@ export default async function Study(props: Props) {
           </div>
         </div>
       </div>
+      <Link className="nextStudy" href={`/work/${next.slug}`}>
+        <span className="label">Next project</span>
+        {next.title} ↗
+      </Link>
     </article>
   );
 }

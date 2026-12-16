@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+
 const pages = ["Home", "Work", "Lab", "About", "Resume", "Contact"];
 export function Header() {
   const path = usePathname();
@@ -35,7 +36,10 @@ export function Header() {
     <header>
       <div className="wrap bar">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <span aria-hidden="true">KH</span>Khalid Hosein
+          <svg width="37" height="36" viewBox="0 0 40 36" aria-hidden="true" fill="currentColor">
+            <path d="M1 3h5v12L16 3h6L10 17l12 16h-7L6 20v13H1ZM22 3h5v12h7V3h5v30h-5V20h-7v13h-5Z" />
+          </svg>
+          Khalid Hosein
         </Link>
         <button
           ref={trigger}
@@ -65,7 +69,7 @@ export function Header() {
           })}
         </nav>
         <label className="theme">
-          <span aria-hidden="true">◐</span>
+          <span aria-hidden="true">◑</span>
           <select
             aria-label="Color theme"
             value={theme}

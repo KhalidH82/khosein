@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { flagship, type Project, type Decision } from "@/content/projects";
+import { type Decision, flagship, type Project } from "@/content/projects";
 export function Overview({ p }: { p: Project }) {
   const facts = [
     ["Industry", p.industry],
@@ -23,8 +23,12 @@ export function TechnicalDecision({ decision: d }: { decision: Decision }) {
   return (
     <section className="decision">
       <h3>{d.title}</h3>
-      <p>{d.problem}</p>
-      <p>{d.detail}</p>
+      <p>
+        <strong>Challenge</strong> · {d.problem}
+      </p>
+      <p>
+        <strong>Decision</strong> · {d.detail}
+      </p>
       <p>
         <strong>Result</strong> · {d.benefit}
       </p>

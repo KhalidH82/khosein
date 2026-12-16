@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { contact, experience, skills } from "@/content/profile";
 import { flagship, type Project, projectBySlug } from "@/content/projects";
-import { Architecture } from "./diagram";
+import { Plate } from "./plates";
 export function Portrait() {
   return (
     <div className="portrait">
@@ -11,8 +11,8 @@ export function Portrait() {
         alt="Khalid Hosein"
         width={440}
         height={440}
-        sizes="(max-width: 700px) 108px, 340px"
-        preload
+        sizes="(max-width: 700px) 260px, 390px"
+        loading="lazy"
       />
     </div>
   );
@@ -54,11 +54,15 @@ export function Stack({ items }: { items: string[] }) {
 }
 export function Projects({ items = flagship }: { items?: Project[] }) {
   return (
-    <div className="projects">
-      {items.map((p) => {
-        const feature = p === flagship[0];
+    <div className={items === flagship ? "collection" : "support"}>
+      {items.map((p, i) => {
+        const index = i + (p.category === "flagship" ? 0 : 5);
         return (
-          <article key={p.slug} className={feature ? "feature" : p === flagship[1] ? "integration" : ""}>
+          <article key={p.slug} className={`project p${index}`}>
+            {index < 5 && <Plate index={index} />}
+            <div className="folio" aria-hidden="true">
+              0{index + 1}
+            </div>
             <div>
               <p className="label">
                 {p.discipline} · {p.industry}
@@ -69,25 +73,12 @@ export function Projects({ items = flagship }: { items?: Project[] }) {
                 </Link>
               </h3>
               <p>{p.summary}</p>
-              <p>{p.role}</p>
+              {index < 5 && <p>{p.role}</p>}
               <Stack items={p.stack} />
               <Link className="caseLink" href={`/work/${p.slug}`}>
                 {p.category === "flagship" ? "Read case study" : "Explore project"} →
               </Link>
             </div>
-            {feature && (
-              <Architecture
-                diagram={{
-                  title: "Product discovery",
-                  caption: "Nuxt connects product records, filters and checkout.",
-                  edges: [
-                    ["Nuxt 3", "reads", "Directus PIM"],
-                    ["Nuxt 3", "filters via", "Algolia"],
-                    ["Nuxt 3", "opens", "Snipcart"],
-                  ],
-                }}
-              />
-            )}
           </article>
         );
       })}

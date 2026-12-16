@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import { Invitation, Portrait } from "@/components/shared";
-import { base, meta, Schema, person } from "@/lib/seo";
+import { base, meta, person, Schema } from "@/lib/seo";
 export const metadata = meta({
   path: "/about",
   title: "About",
@@ -41,6 +42,10 @@ export default function About() {
           );
         })}
       </article>
+      <div className="actions">
+        <Link href="/work">Explore my work ↗</Link>
+        <Link href="/resume">Professional experience ↗</Link>
+      </div>
       <Invitation />
     </>
   );

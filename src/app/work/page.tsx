@@ -1,5 +1,5 @@
 import { SelectedDecisions } from "@/components/evidence";
-import { Projects, Invitation } from "@/components/shared";
+import { Invitation, Projects } from "@/components/shared";
 import { supporting } from "@/content/projects";
 import { meta } from "@/lib/seo";
 export const metadata = meta({
@@ -11,14 +11,14 @@ export const metadata = meta({
 export default function Work() {
   return (
     <>
-      <section className="block">
+      <section className="block indexPage">
         <p className="label">Work</p>
         <h1>Engineering projects</h1>
         <p className="lead">
           A closer look at the data models, service boundaries and implementation choices behind my work
           with agency teams.
         </p>
-        <h2>Flagship case studies</h2>
+        <h2 className="label">Flagship case studies</h2>
         <Projects />
       </section>
       <section className="block">

@@ -18,7 +18,7 @@ try{
  }
  const script=doc.createElement('script')
  await new Promise(resolve=>{script.onload=resolve;script.src='/axe.js';doc.head.append(script)})
- for(const theme of ['light','dark'])for(const width of [1440,1024,768,390,375]){
+ for(const theme of ['light','dark'])for(const width of [1920,1440,1024,768,390,360]){
  doc.documentElement.dataset.theme=theme
  frame.width=String(width)
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
@@ -28,7 +28,7 @@ try{
  const box=el.previousElementSibling
  if(box?.tagName==='rect' && el.getBoundingClientRect().width>box.getBoundingClientRect().width)issues.add(`${page} node ${el.textContent}`)
  }
- if(width===375||width===1440){
+ if(width===360||width===1440){
 
  const a=await frame.contentWindow.axe.run(doc,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
  audits++

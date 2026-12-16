@@ -16,35 +16,12 @@
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   margin-bottom: 0.65rem;
 }
-.labRow,
 .explain,
 .studio,
 .catalog {
   display: grid;
   gap: 2rem;
   grid-template-columns: 1.6fr 1fr;
-}
-.labRow {
-  padding-block: 2rem;
-  border-top: 1px solid var(--line);
-  align-items: center;
-}
-.labRow h2 a {
-  font-weight: 620;
-  color: var(--ink);
-  text-decoration: none;
-}
-.labRow h2 a:hover {
-  text-decoration: underline;
-}
-.labRow .button {
-  margin-bottom: 1rem;
-}
-.labRow p {
-  margin: 0.5rem 0;
-}
-.labRow .label {
-  margin-bottom: 0.9rem;
 }
 .explain {
   margin-top: 4rem;
@@ -64,7 +41,8 @@
   border: 1px solid var(--line);
   background: var(--raised);
   padding: clamp(1rem, 2.3vw, 1.75rem);
-  border-radius: 14px;
+  border-top: 3px solid var(--accent);
+  border-radius: 2px;
   margin-top: 1.45rem;
 }
 .tool :is(button, input, select, textarea) {
@@ -73,7 +51,7 @@
   color: var(--ink);
   background: var(--page);
   border: 1px solid var(--stroke);
-  border-radius: 7px;
+  border-radius: 3px;
   padding: 0.52rem 0.75rem;
   max-width: 100%;
 }
@@ -174,7 +152,7 @@
 .detail,
 .preview {
   background: var(--surface);
-  border-radius: 10px;
+  border-radius: 3px;
   padding: 1.15rem;
 }
 .detail {
@@ -337,7 +315,6 @@
     gap: 1rem;
   }
   .explain,
-  .labRow,
   .studio {
     grid-template-columns: 1fr;
   }

@@ -42,7 +42,7 @@ function Flow({ diagram, compact }: { diagram: Diagram; compact: boolean }) {
               d={`M${nodeWidth + 1} ${start}H${nodeWidth + 27 * (compact ? 0 : 1) + 1}V${y}H${last - 4}`}
               stroke="var(--connector)"
               fill="none"
-              strokeWidth="1.6"
+              strokeWidth="1.8"
               strokeDasharray={inferred ? "5 4" : undefined}
               markerEnd={`url(#${id})`}
             />
@@ -63,7 +63,7 @@ function Flow({ diagram, compact }: { diagram: Diagram; compact: boolean }) {
           <rect
             width={nodeWidth}
             height="42"
-            rx="7"
+            rx="2"
             stroke="var(--stroke)"
             fill={x === 1 ? "var(--raised)" : "var(--node)"}
           />
