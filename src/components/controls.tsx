@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
-const pages = ["Home", "Work", "About", "Resume", "Contact"];
+const pages = ["Home", "Work", "Lab", "About", "Resume", "Contact"];
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -59,7 +59,7 @@ export function Header() {
                   path === href ? "page" : path.startsWith(`${href}/`) ? "location" : undefined
                 }
               >
-                {label}
+                {label === "Lab" ? "Engineering Lab" : label}
               </Link>
             );
           })}

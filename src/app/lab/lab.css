@@ -1,0 +1,394 @@
+.lab {
+  padding: 2.4rem 0 5rem;
+}
+.lab h1 {
+  font-size: clamp(2rem, 4.1vw, 3.6rem);
+  max-width: 33ch;
+  margin: 1rem 0;
+}
+.lab .note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: -0.6rem;
+}
+.lab h2,
+.labRow h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  margin-bottom: 0.65rem;
+}
+.labRow,
+.explain,
+.studio,
+.catalog {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.6fr 1fr;
+}
+.labRow {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.labRow h2 a {
+  font-weight: 620;
+  color: var(--ink);
+  text-decoration: none;
+}
+.labRow h2 a:hover {
+  text-decoration: underline;
+}
+.labRow .button {
+  margin-bottom: 1rem;
+}
+.labRow p {
+  margin: 0.5rem 0;
+}
+.labRow .label {
+  margin-bottom: 0.9rem;
+}
+.explain {
+  margin-top: 4rem;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: start;
+}
+.explain figure,
+.tool h2,
+.tool p:first-child {
+  margin: 0;
+}
+.explain h3,
+.tool h3 {
+  margin: 1.35rem 0 0.6rem;
+}
+.tool {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  padding: clamp(1rem, 2.3vw, 1.75rem);
+  border-radius: 14px;
+  margin-top: 1.45rem;
+}
+.tool :is(button, input, select, textarea) {
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+  padding: 0.52rem 0.75rem;
+  max-width: 100%;
+}
+.tool :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.tool button {
+  font-size: 0.94rem;
+  font-weight: 570;
+}
+.tool button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tool button:enabled:hover,
+.tool button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tool button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent);
+}
+.tool label,
+.tool legend {
+  font-weight: 580;
+  font-size: 0.91rem;
+}
+.tool small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.tool .actions,
+.toolbar,
+.pair,
+.outline {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.toolbar {
+  align-items: end;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+.toolbar label:first-child {
+  flex: 1 1 210px;
+}
+.catalog {
+  grid-template-columns: 1fr 1.6fr 2fr;
+  gap: 1.3rem;
+}
+.tool fieldset {
+  border: none;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.tool legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+}
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 38px;
+  font-weight: 430;
+  cursor: pointer;
+}
+.tool input[type="checkbox"] {
+  padding: 0;
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cta);
+}
+.familyList {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 32rem;
+  overflow: auto;
+  padding: 0.45rem;
+  margin: 0.35rem -0.45rem 0;
+  scroll-padding: 0.6rem;
+}
+.familyList button {
+  text-align: left;
+}
+.detail,
+.preview {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 1.15rem;
+}
+.detail {
+  align-self: start;
+}
+.tool .detail h2 {
+  font-size: 1.55rem;
+}
+.detail .label {
+  margin-bottom: 0.6rem;
+}
+.pair {
+  margin: 1rem 0 0.3rem;
+}
+.pair > * {
+  flex: 1 1 110px;
+}
+.tool table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+.tool th,
+.tool td,
+.tool caption {
+  text-align: left;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--stroke);
+}
+.tool th {
+  font-weight: 500;
+}
+.tool caption {
+  font-weight: 650;
+  color: var(--accent);
+}
+.tool details {
+  margin-top: 1rem;
+}
+.tool summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  color: var(--link);
+  font-weight: 580;
+}
+.tool pre {
+  background: var(--code);
+  padding: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.87rem;
+  max-height: 32rem;
+  overflow: auto;
+}
+.tool ol {
+  list-style: none;
+  padding: 0;
+  max-height: 40rem;
+  overflow: auto;
+}
+.results li {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0.5rem;
+}
+.results h2 {
+  font-size: 1.35rem;
+  margin-top: 0.35rem;
+}
+.results p,
+.results details {
+  margin: 0.45rem 0;
+}
+.results dt {
+  font: 600 0.95rem var(--inter);
+  letter-spacing: 0;
+}
+.results dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.studio {
+  margin-top: 1.6rem;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.65fr);
+}
+.studio > div,
+.catalog > div,
+.catalog > section,
+.explain > * {
+  min-width: 0;
+}
+.editor label {
+  display: block;
+  margin: 0 0 0.95rem;
+}
+.editor fieldset {
+  margin-top: 1rem;
+}
+.outline {
+  margin: 0.85rem 0;
+  max-height: 13rem;
+  overflow: auto;
+  padding: 0.4rem;
+}
+.preview {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--page);
+  margin: 1rem auto 0;
+  container-type: inline-size;
+}
+.preview.small {
+  max-width: 320px;
+}
+.preview section,
+.preview > p {
+  padding: clamp(1rem, 5cqi, 2rem);
+}
+.preview h3 {
+  margin: 0 0 0.7rem;
+}
+.preview p,
+.preview details,
+.preview figure {
+  margin: 0;
+}
+.preview p + p {
+  margin-top: 0.8rem;
+}
+.preview .display {
+  font-size: clamp(1.6rem, 7cqi, 2.8rem);
+}
+.preview [data-tone="Tinted"] {
+  background: var(--surface);
+}
+.preview .tiles {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 0.6rem;
+}
+.tiles li {
+  padding: 1rem;
+  margin: 0;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+@media (max-width: 920px) {
+  .catalog {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .filters {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .explain,
+  .labRow,
+  .studio {
+    grid-template-columns: 1fr;
+  }
+  .studio {
+    gap: 0.6rem;
+  }
+}
+@media (max-width: 620px) {
+  .catalog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters {
+    display: flex;
+    gap: 0;
+    flex-direction: column;
+  }
+  .filters label {
+    display: inline-flex;
+    min-height: 42px;
+    margin-right: 0.8rem;
+  }
+  .filters fieldset {
+    margin: 0;
+  }
+  .familyList {
+    max-height: 12rem;
+  }
+  .detail {
+    padding: 0.9rem;
+  }
+  .tool .actions {
+    gap: 0.5rem;
+  }
+  .toolbar label:first-child {
+    flex-basis: 100%;
+  }
+  .tool button {
+    padding: 0.55rem;
+  }
+  .lab h1 {
+    font-size: 1.95rem;
+  }
+}
+.filterSwitch {
+  display: none;
+}
+@media (max-width: 620px) {
+  .filterSwitch {
+    display: block;
+  }
+  .filters[data-open="false"] {
+    display: none;
+  }
+}

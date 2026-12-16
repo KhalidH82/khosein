@@ -12,9 +12,9 @@ const outfit = localFont({
 import "./globals.css";
 import Link from "next/link";
 import { Header } from "@/components/controls";
-import { base, person, Schema } from "@/lib/seo";
+import { indexable, base, person, Schema } from "@/lib/seo";
 import { contact } from "@/content/profile";
-export const metadata = { metadataBase: new URL(base) };
+export const metadata = { metadataBase: new URL(base), robots: { index: indexable, follow: indexable } };
 const init =
   "try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}";
 export default function Layout({ children }: { children: React.ReactNode }) {

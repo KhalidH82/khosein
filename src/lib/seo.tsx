@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { contact, headline } from "@/content/profile";
+export const indexable =
+  process.env.NODE_ENV === "production" &&
+  (!process.env.CONTEXT || process.env.CONTEXT === "production") &&
+  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production") &&
+  process.env.PREVIEW_SITE !== "true";
 export const base = "https://www.khalidhosein.com";
 export type SEO = { title: string; description: string; path: string };
 export function meta({ title, description, path }: SEO): Metadata {

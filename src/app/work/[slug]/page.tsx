@@ -1,3 +1,5 @@
+import { labs } from "@/content/lab";
+import { TechnicalDecision, Overview } from "@/components/evidence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Architecture } from "@/components/diagram";
@@ -48,19 +50,20 @@ export default async function Study(props: Props) {
       </p>
       <h1>{p.title}</h1>
       <p className="lead">{p.summary}</p>
+      {p.category === "flagship" && <Overview p={p} />}
       <Stack items={p.stack} />
       <div className="reading">
         {p.category === "flagship" && (
           <nav aria-label="On this page">
             <strong>In this study</strong>
-            <a href="#role">My role</a>
+            <a href="#role">My Contribution</a>
             <a href="#architecture">Architecture</a>
             <a href="#decisions">Decisions</a>
             <a href="#results">Outcome</a>
           </nav>
         )}
         <div>
-          <h2 id="role">My role</h2>
+          <h2 id="role">My Contribution</h2>
           <p>{p.role}</p>
           <h2>The challenge</h2>
           <p>{p.challenge}</p>
@@ -74,10 +77,7 @@ export default async function Study(props: Props) {
             <>
               <h2 id="decisions">Engineering decisions</h2>
               {p.decisions.map((d) => (
-                <section key={d.title}>
-                  <h3>{d.title}</h3>
-                  <p>{d.detail}</p>
-                </section>
+                <TechnicalDecision key={d.title} decision={d} />
               ))}
             </>
           )}
@@ -93,6 +93,12 @@ export default async function Study(props: Props) {
           )}
           <h2 id="results">What the platform enables</h2>
           <p>{p.outcome}</p>
+          {p.demo && (
+            <aside className="try">
+              <Link href={`/lab/${p.demo}`}>Try {labs.find((l) => l.slug === p.demo)?.action} →</Link>
+              <p>Independent technical demonstration using fictional data.</p>
+            </aside>
+          )}
           <h2>Related work</h2>
           {p.related.map(projectBySlug).map((r) => (
             <p key={r.slug}>

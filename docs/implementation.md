@@ -20,7 +20,7 @@ Contact uses verified mail, telephone and professional profile links. The previo
 
 Page metadata includes anonymous canonical URLs and social cards. Person, WebSite, ProfilePage, BreadcrumbList and CreativeWork structured data complement the generated sitemap and robots rules. The Next.js runtime handles the image endpoint and redirects while serving prerendered pages. netlify.toml removes duplicate sitemap generation. The application needs no secrets.
 
-## Validation
+## Phase 1 validation
 
 - Node 24.24.0, Next.js 16.5.1. Biome lint, strict type checking, production build and production route tests passed. All 12 sitemap pages were prerendered. The route test also checked asset responses, anchors, metadata, seven figures, project categories, the resume redirect and 404 responses for unknown and private paths.
 - Browser checks covered the 12 pages and a missing URL at 375, 390, 768, 1024 and 1440 CSS pixels. No horizontal page overflow or SVG node width failures across 65 layouts. The final 26 axe scans (light desktop and dark mobile, selected WCAG A/AA tags) reported no violations. These automated checks do not establish WCAG conformance.
@@ -30,3 +30,15 @@ Page metadata includes anonymous canonical URLs and social cards. Person, WebSit
 - The private publication check passed against local patterns. The portrait, social graphic and favicon were reviewed. npm audit reported zero known vulnerabilities at installation. No hosted deployment, field performance data or Lighthouse measurements were collected.
 
 - Development startup was checked under Node 24 with Watchpack polling after the native watcher reached its file limit. The homepage returned HTTP 200 without watcher errors.
+
+## Phase 2 implementation and verification
+
+The seven original work URLs stay stable. Each study connects a problem to a decision and its benefit. The Lab links related studies to independent examples. The CMS highlight remains qualitative because the migration count was unverified.
+
+Static Lab pages load separate interactive React components. The catalog and identifier search share fictional records keyed by family and SKU. Filtering intersects constraints on each variant before grouping by family. Lookup ranks matches per SKU so shared references remain visible. The builder validates local drafts and renders typed blocks without executing user markup. Exported JSON is a snapshot. No remote storage or publishing service is involved.
+
+The local production review covered 16 pages plus a missing route at 375, 390, 768, 1024 and 1440 CSS pixels in light and dark themes. No overflow was reported across 170 layouts and no violations were reported by 68 axe runs at the smallest and largest widths. Manual checks included keyboard filter reset, ambiguous and normalized lookup, theme persistence, editing and moving duplicate blocks, reload recovery and JSON download.
+
+The print control invoked the test substitute for window.print. With print rules applied at Letter content width, navigation and print controls disappeared and the sections measured 745 and 812 px against 950 px available per page. Native PDF pagination remains unverified.
+
+One local proxy run measured DOMContentLoaded at 356 ms for home, 34 ms for the catalog, 46 ms for the builder and 49 ms for lookup. Cache state and local hardware affect these samples. Field performance and assistive technology testing remain separate checks.

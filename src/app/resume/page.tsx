@@ -19,9 +19,15 @@ export default function Resume() {
       <Contacts />
       <h2>Professional summary</h2>
       <p>
-        Full-stack developer with 6+ years of experience building content platforms for manufacturers and
-        consumer brands. I design relational CMS models, build product information management systems and
-        connect search, commerce and identity services to Vue and React applications.
+        Full Stack Developer and Headless CMS Architect with 6+ years of experience designing scalable
+        content platforms, product information management (PIM) systems and API-driven applications. I
+        connect relational data models to search, commerce and identity services for industrial
+        manufacturers, B2B organizations and consumer brands.
+      </p>
+      <p className="digital">
+        I build composable applications with Directus, Contentful, Vue.js, Nuxt, React, Next.js,
+        TypeScript and Node.js. My work spans catalog design, serverless integrations and the workflows
+        editors use to keep information current.
       </p>
       <h2>Professional experience</h2>
       <Timeline full />

@@ -1,3 +1,11 @@
+## What I'm Interested in Building
+
+I’m drawn to platforms where content architecture and complex product information meet. I like figuring out how a change to a record will reach a search result, a technical document or an order, and how to make that process understandable to the people responsible for it.
+
+## How I Approach Engineering
+
+I start with a real task, sketch the data it needs and decide which service should own each part. I choose tools around those constraints. Before turning a pattern into a reusable component, I test it against a second example and check how an editor or operator would correct a mistake.
+
 ## Start with the data
 
 I like to ask what stays the same when a page changes. In an industrial catalog, the answer might be a part number. The description could change with the language, a product could belong to a new category, and the same technical sheet could appear in several places. Those differences tell me where the relationships belong.

@@ -1,11 +1,21 @@
 import type { diagrams } from "./diagrams";
-export type Decision = { title: string; detail: string };
+export type Decision = {
+  title: string;
+  detail: string;
+  problem: string;
+  benefit: string;
+  discipline: string;
+};
 export type Section = { heading: string; body: string };
 export type Metric = { value: string; label: string };
 export type Project = {
   slug: string;
   title: string;
   category: "flagship" | "supporting";
+  discipline: string;
+  approach: string;
+  scope: string;
+  demo?: string;
   industry: string;
   summary: string;
   role: string;
@@ -22,12 +32,16 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "industrial-product-commerce-platform",
-    title: "Industrial Product Information & Commerce Platform",
+    title: "Enterprise PIM & Headless Commerce",
+    discipline: "Catalog architecture",
+    approach: "Headless PIM with independent search and checkout",
+    scope: "CMS modeling, faceted filters, cart and validation",
+    demo: "product-information-management",
     category: "flagship",
     industry: "Cable manufacturing",
     summary:
       "Engineers can filter cable families by specification, find a part number and order a short length from a catalog of approximately 15,000 SKUs.",
-    role: "I designed the Directus content models, worked on faceted search and implemented Snipcart checkout with the wider development team.",
+    role: "I designed the Directus content models and selected Snipcart for headless checkout. I implemented the cart integration and filter-aware caching with the development team.",
     stack: ["Directus", "Nuxt 3", "Vue.js", "Algolia", "Snipcart", "Netlify"],
     metric: { value: "≈15,000", label: "SKUs in one industrial PIM" },
     challenge:
@@ -38,16 +52,33 @@ export const projects: Project[] = [
     },
     decisions: [
       {
+        discipline: "Relational modeling",
+        problem: "One family can contain parts with different specifications.",
+        benefit: "Family descriptions stay reusable while each order resolves to a specific SKU.",
+        title: "Separate families from orderable parts",
+        detail:
+          "I designed the CMS models around shared series information and linked part records. The frontend follows that relationship from a broad filter to a specific part number.",
+      },
+      {
+        discipline: "Composable commerce",
+        problem: "The catalog and the cart have different responsibilities.",
+        benefit: "The team can maintain product data independently of the checkout interface.",
         title: "Keep checkout independent of the catalog",
         detail:
           "I selected and implemented Snipcart because it fit the headless architecture. Directus remains the source for product details, Nuxt controls the buying interface, and Snipcart handles checkout for eligible short lengths. The storefront passes the selected part into the cart.",
       },
       {
+        discipline: "Search correctness",
+        problem: "A cached search can return stale results when the active filters change.",
+        benefit: "Each selection retrieves results for its own combination of facets.",
         title: "Include filter choices in the cache key",
         detail:
           "Changing a multi-select filter changes the question being asked of Algolia. I included the active facets in the request cache key so a previously cached set of results would not be reused for a different selection.",
       },
       {
+        discipline: "Serverless validation",
+        problem: "Cart data can change outside the catalog.",
+        benefit: "The order check uses an independent read of the product record.",
         title: "Check the part again on the server",
         detail:
           "A choice in a browser is insufficient evidence for an order. Netlify functions consult the catalog for SKU validation and shipping calculations during checkout. My work included shipping rates and the buy-online part pages.",
@@ -64,50 +95,16 @@ export const projects: Project[] = [
     related: ["multilingual-product-information-platform", "product-information-commerce-platform"],
   },
   {
-    slug: "composable-content-platform",
-    title: "Composable Recruitment Content Platform",
-    category: "flagship",
-    industry: "Recruitment",
-    summary:
-      "Recruitment editors assemble marketing and location pages from ordered blocks and preview drafts before publication.",
-    role: "I designed the CMS models and built the typed Next.js rendering system, preview workflow and editor guide with collaborators on the data layer.",
-    stack: ["Directus", "Next.js", "React", "TypeScript", "Tailwind CSS", "Leaflet"],
-    challenge:
-      "A recruitment team needs to rearrange a campaign page and publish branch information without asking a developer for a new template each time. Giving editors control over raw layout would also make them responsible for consistent markup, spacing and responsive behavior.",
-    model: {
-      heading: "A page is an ordered set of choices",
-      body: "Each page relates to a sequence of typed blocks. A collection identifier tells a helper whether it is reading a hero, banner, gallery or branch section. The helper resolves the record and passes the expected fields to a React component. Editors own the sequence. The component owns the presentation.",
-    },
-    decisions: [
-      {
-        title: "Keep a contract between content and components",
-        detail:
-          "I maintained TypeScript definitions alongside the Directus helpers. A change to a block has a clear path through the record type, data reader and section component. The same gallery can appear in different positions without a new page template.",
-      },
-      {
-        title: "Give drafts a narrow entry point",
-        detail:
-          "Preview is useful only when editors can see their changes in context. The draft route accepts pages and posts, rejects unknown collections before querying, and activates the preview path for supported content.",
-      },
-    ],
-    implementation: [
-      "Built reusable section components and data helpers for the App Router.",
-      "Used branch records to generate location pages and support map-based discovery.",
-      "Documented the editing workflow with a guide that connects CMS choices to the resulting page sections.",
-    ],
-    outcome:
-      "The team can compose and preview page layouts while developers maintain a common set of components. A branch record can supply a location page without a separate hand-built layout for each office.",
-    figures: ["blocks"],
-    related: ["industrial-content-platform", "multilingual-product-information-platform"],
-  },
-  {
     slug: "search-and-identity-platform",
-    title: "Integrated Search & Identity Platform",
+    title: "Search Infrastructure & Identity Integration",
+    discipline: "Backend integration",
+    approach: "Independent search, identity and access services",
+    scope: "Server APIs, index synchronization, identity mapping and protected downloads",
     category: "flagship",
     industry: "Industrial automation",
     summary:
       "A manufacturer’s technical library combines full-site search, exact part lookup and controlled access to downloadable files.",
-    role: "I focused on the server-side integrations in a shared Next.js application, including search synchronization, identity mapping and download routes.",
+    role: "I built server routes for search synchronization, Clerk identity mapping and gated downloads within a team developing the Next.js application.",
     stack: ["Next.js", "Directus", "Meilisearch", "Clerk", "Vitest"],
     challenge:
       "A visitor may find a technical resource through a general query or a specific part number. A matching result says nothing about whether that visitor may download the file. The application needs to answer those two questions independently.",
@@ -117,11 +114,17 @@ export const projects: Project[] = [
     },
     decisions: [
       {
+        discipline: "Search infrastructure",
+        problem: "General content and part numbers serve different search intents.",
+        benefit: "The interface can query purpose-specific indexes through a server boundary.",
         title: "Separate lookup from index maintenance",
         detail:
           "The frontend sends a query through the Next.js search API. The server handles the connection to Meilisearch and keeps privileged indexing credentials out of the browser. A dedicated part-number index gives identifier searches their own retrieval path.",
       },
       {
+        discipline: "Authorization",
+        problem: "A search match does not establish download rights.",
+        benefit: "Access depends on the requested resource and the user\u2019s permissions.",
         title: "Authorize the file request separately",
         detail:
           "Clerk authenticates the visitor. Webhook events keep the identity mapping in Directus up to date. When someone requests a file, the download route consults user and file information against access rules before delivering a protected resource. Signing in alone does not grant every download.",
@@ -138,8 +141,59 @@ export const projects: Project[] = [
     related: ["industrial-product-commerce-platform", "product-data-selection-platform"],
   },
   {
+    slug: "composable-content-platform",
+    title: "Composable CMS & Dynamic Page Builder",
+    discipline: "Content architecture",
+    approach: "Typed CMS blocks rendered by React",
+    scope: "Content models, rendering helpers, draft preview and editor guidance",
+    demo: "composable-page-builder",
+    category: "flagship",
+    industry: "Recruitment",
+    summary:
+      "Recruitment editors assemble marketing and location pages from ordered blocks and preview drafts before publication.",
+    role: "I designed the CMS models and built the typed Next.js rendering system, preview workflow and editor guide with collaborators on the data layer.",
+    stack: ["Directus", "Next.js", "React", "TypeScript", "Tailwind CSS", "Leaflet"],
+    challenge:
+      "A recruitment team needs to rearrange a campaign page and publish branch information without asking a developer for a new template each time. Giving editors control over raw layout would also make them responsible for consistent markup, spacing and responsive behavior.",
+    model: {
+      heading: "A page is an ordered set of choices",
+      body: "Each page relates to a sequence of typed blocks. A collection identifier tells a helper whether it is reading a hero, banner, gallery or branch section. The helper resolves the record and passes the expected fields to a React component. Editors own the sequence. The component owns the presentation.",
+    },
+    decisions: [
+      {
+        discipline: "Typed rendering",
+        problem: "Editors need to change layouts without introducing inconsistent markup.",
+        benefit: "Editors can rearrange blocks while developers maintain one renderer per type.",
+        title: "Keep a contract between content and components",
+        detail:
+          "I maintained TypeScript definitions alongside the Directus helpers. A change to a block has a clear path through the record type, data reader and section component. The same gallery can appear in different positions without a new page template.",
+      },
+      {
+        discipline: "Editorial workflow",
+        problem: "Unpublished records need a controlled preview path.",
+        benefit: "Editors can check supported drafts in context before publishing.",
+        title: "Give drafts a narrow entry point",
+        detail:
+          "Preview is useful only when editors can see their changes in context. The draft route accepts pages and posts, rejects unknown collections before querying, and activates the preview path for supported content.",
+      },
+    ],
+    implementation: [
+      "Built reusable section components and data helpers for the App Router.",
+      "Used branch records to generate location pages and support map-based discovery.",
+      "Documented the editing workflow with a guide that connects CMS choices to the resulting page sections.",
+    ],
+    outcome:
+      "The team can compose and preview page layouts while developers maintain a common set of components. A branch record can supply a location page without a separate hand-built layout for each office.",
+    figures: ["blocks"],
+    related: ["industrial-content-platform", "multilingual-product-information-platform"],
+  },
+  {
     slug: "multilingual-product-information-platform",
-    title: "Multilingual Product Information Platform",
+    title: "Multilingual PIM & Product Discovery",
+    discipline: "Product discovery",
+    approach: "Shared records with localized fields",
+    scope: "CMS design, localized routes and alternative identifier lookup",
+    demo: "part-number-lookup",
     category: "flagship",
     industry: "Electrical manufacturing",
     summary:
@@ -154,11 +208,17 @@ export const projects: Project[] = [
     },
     decisions: [
       {
+        discipline: "Localization",
+        problem: "A translated route can still point to default-language content.",
+        benefit: "Shared product identity survives changes to the language of the page.",
         title: "Treat the route and the content as one choice",
         detail:
           "I worked on Spanish routes and the queries behind localized pages. Resolving a translated URL is only the first step. The component also needs the matching heading, rich text and destination link.",
       },
       {
+        discipline: "Identifier mapping",
+        problem: "A buyer\u2019s reference may differ from the catalog number.",
+        benefit: "Alternative numbers resolve to an existing SKU without creating duplicate products.",
         title: "Keep alternative numbers outside product identity",
         detail:
           "Buyers may arrive with a competitor’s number or a differently spaced identifier. I worked on a lookup that normalizes input and consults a local JSON crosswalk. An alternate number can lead to a product without becoming its canonical SKU.",
@@ -176,7 +236,10 @@ export const projects: Project[] = [
   },
   {
     slug: "product-information-commerce-platform",
-    title: "Product Information & Commerce Platform",
+    title: "Variant-Based PIM & Order Management",
+    discipline: "Product operations",
+    approach: "Variant catalog with a serverless order handoff",
+    scope: "Selector, cart, safety sheets and order notifications",
     category: "flagship",
     industry: "Specialty formulations",
     summary:
@@ -191,11 +254,17 @@ export const projects: Project[] = [
     },
     decisions: [
       {
+        discipline: "Order management",
+        problem: "Package size can change which item a buyer orders.",
+        benefit: "The cart retains the selected variant through submission.",
         title: "Make selection explicit before ordering",
         detail:
           "I built the selector around variant status and package choices. This keeps the exact item visible as the buyer moves from comparison into the cart. The order handoff uses a Netlify form and notification functions, with no payment processing in the storefront.",
       },
       {
+        discipline: "Document access",
+        problem: "A product sheet needs to work on paper as well as on screen.",
+        benefit: "Buyers can locate and print documentation independently of the order flow.",
         title: "Treat a safety sheet as a reading and printing task",
         detail:
           "A buyer looking for documentation should be able to start in the library. I used product categories to organize the sheets and built a detail view with a table of contents and print-specific page breaks.",
@@ -213,7 +282,10 @@ export const projects: Project[] = [
   },
   {
     slug: "industrial-content-platform",
-    title: "Industrial Marketing & Content Platform",
+    title: "Industrial Content & Business Applications",
+    discipline: "Business applications",
+    approach: "Headless publishing",
+    scope: "Interactive maps and registration",
     category: "supporting",
     industry: "Industrial water treatment",
     summary:
@@ -235,7 +307,10 @@ export const projects: Project[] = [
   },
   {
     slug: "product-data-selection-platform",
-    title: "Structured Product Data & Selection Platform",
+    title: "Product Data Migration & Discovery",
+    discipline: "Data migration",
+    approach: "Structured catalog",
+    scope: "URL mapping and data retrieval",
     category: "supporting",
     industry: "Motion components",
     summary:

@@ -49,3 +49,17 @@ The canonical origin in `src/lib/seo.tsx` is https://www.khalidhosein.com. Updat
 See [implementation notes](docs/implementation.md) for verification and design decisions.
 
 The development command uses one-second Watchpack polling to avoid native file-watcher limits on macOS. The production build does not use polling.
+
+## Phase 2 and Engineering Lab
+
+The four specializations on the homepage lead to case studies. Work includes six decisions. Keep professional material in src/content/projects.ts and src/content/profile.ts. Every flagged project includes the problem, discipline, contribution, architecture, implementation and outcome. The first entry leads the page. Project slugs are durable URLs. The optional demo slug connects a study to a Lab exercise in both directions. For the resume, order each role’s details by priority and set printCount to retain the leading bullets on US Letter paper. Print and screen share the same data.
+
+The three independent exercises under /lab use invented records and run entirely in the browser. Edit titles, explanations and diagram edges in src/content/lab.ts. Each page imports only its own interactive component under src/components/lab. Pure transformations and fixtures live in src/lib/lab.
+
+- At /lab/product-information-management, edit catalog.ts to change family series, finishes and supported width combinations. Keep IDs stable, including unique finish initials. Search tokens and filters operate on individual SKUs before grouping by family. Within one facet any selected value matches. Across facets every condition must hold. The query string holds search, filters, sorting and selection. Documents are illustrative metadata only.
+- At /lab/composable-page-builder, add a typed template in blocks.ts and its matching render branch in preview.tsx. The template keys define editable string fields. The block type determines the fields available to the renderer. The editor stores up to 40 blocks locally under kh-lab-page-v1 and validates the shape on restore. Reset returns to the sample. JSON export is one-way. Text stays plain and links require HTTPS. No external CMS or publishing service is used.
+- At /lab/part-number-lookup, add aliases keyed by SKU in catalog.ts and review ranking in search.ts. REF-200 deliberately matches two SKUs. The local matcher compares exact identifiers before normalizing a limited set of separators. Each SKU keeps its best match. Update tests when changing fixtures.
+
+Use Node 24 for native TypeScript tests. Run npm run build before npm test. Use the review server above for theme, layout, print and accessibility measurements. Run npm run privacy on every release, including changes to fixtures and diagrams. The public phone and email match the prior professional contact details. Avoid adding any new private data.
+
+Development and non-production Netlify and Vercel contexts opt out of indexing. For other preview builds set PREVIEW_SITE=true at build time. Leave this unset for the canonical production build. Preview indexing controls do not protect sensitive files. Keep previews access-controlled when needed.

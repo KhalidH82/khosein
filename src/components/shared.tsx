@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contact, experience, skills } from "@/content/profile";
-import { flagship, type Project } from "@/content/projects";
+import { projectBySlug, flagship, type Project } from "@/content/projects";
 import { Architecture } from "./diagram";
 export function Portrait() {
   return (
@@ -58,9 +58,11 @@ export function Projects({ items = flagship }: { items?: Project[] }) {
       {items.map((p) => {
         const feature = p === flagship[0];
         return (
-          <article key={p.slug} className={feature ? "feature" : ""}>
+          <article key={p.slug} className={feature ? "feature" : p === flagship[1] ? "integration" : ""}>
             <div>
-              <p className="label">{p.industry}</p>
+              <p className="label">
+                {p.discipline} · {p.industry}
+              </p>
               <h3>
                 <Link href={`/work/${p.slug}`}>
                   {p.title} <span aria-hidden="true">↗</span>
@@ -69,6 +71,9 @@ export function Projects({ items = flagship }: { items?: Project[] }) {
               <p>{p.summary}</p>
               <p>{p.role}</p>
               <Stack items={p.stack} />
+              <Link className="caseLink" href={`/work/${p.slug}`}>
+                {p.category === "flagship" ? "Read case study" : "Explore project"} →
+              </Link>
             </div>
             {feature && (
               <Architecture
@@ -101,8 +106,10 @@ export function Timeline({ full = false }: { full?: boolean }) {
           </div>
           {full ? (
             <ul>
-              {job.details.map((d) => (
-                <li key={d}>{d}</li>
+              {job.details.map((d, i) => (
+                <li className={i >= (job.printCount ?? 1) ? "digital" : undefined} key={d}>
+                  {d}
+                </li>
               ))}
             </ul>
           ) : (
@@ -113,18 +120,47 @@ export function Timeline({ full = false }: { full?: boolean }) {
     </div>
   );
 }
+const pillars = [
+  [
+    "Content & Data Architecture",
+    "I model shared product attributes, localized fields and editorial relationships so one record can serve multiple channels.",
+    "multilingual-product-information-platform",
+  ],
+  [
+    "Full-Stack Application Development",
+    "I connect Vue and React interfaces to typed APIs and serverless functions so editors can assemble pages with predictable layouts.",
+    "composable-content-platform",
+  ],
+  [
+    "Search & Service Integration",
+    "I separate indexing, authentication and access decisions so people can find technical resources and download the ones they’re entitled to.",
+    "search-and-identity-platform",
+  ],
+  [
+    "Composable Commerce & Digital Platforms",
+    "I connect SKU and variant selection with server-side checks so checkout receives the product the customer selected.",
+    "industrial-product-commerce-platform",
+  ],
+];
 export function Skills({ full = false }: { full?: boolean }) {
   return (
     <dl className="skills">
-      {skills.slice(0, full ? skills.length : 7).map((s) => (
-        <div key={s.name}>
-          <dt>{s.name}</dt>
-          <dd>
-            {!full && <p>{s.focus}</p>}
-            {s.tools}
-          </dd>
-        </div>
-      ))}
+      {full
+        ? skills.map((s) => (
+            <div key={s.name}>
+              <dt>{s.name}</dt>
+              <dd>{s.tools}</dd>
+            </div>
+          ))
+        : pillars.map(([name, focus, slug]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>
+                <p>{focus}</p>
+                <Link href={`/work/${slug}`}>{projectBySlug(slug).title} →</Link>
+              </dd>
+            </div>
+          ))}
     </dl>
   );
 }

@@ -22,7 +22,7 @@ test("production routes, content and assets", async (t) => {
   }
   const sitemap = await read("/sitemap.xml");
   const routes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  assert.equal(new Set(routes).size, 12);
+  assert.equal(new Set(routes).size, 16);
   assert.equal(routes.filter((p) => p.startsWith("/work/")).length, 7);
   const titles = new Set(),
     descriptions = new Set(),
@@ -45,8 +45,17 @@ test("production routes, content and assets", async (t) => {
     }
     for (const [, hash] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(html.includes(`id="${hash}"`), hash);
+    if (route.startsWith("/lab/")) {
+      assert.match(body, /Independent technical demonstration using fictional data/);
+      assert.match(body, /<figure/);
+    }
+    if (!route.startsWith("/lab/")) assert.doesNotMatch(body, /LAB-BX1-80-G/);
     if (route.startsWith("/work/")) {
-      if (body.includes("Case study")) studies++;
+      if (body.includes("Case study")) {
+        studies++;
+        assert.match(body, /My Contribution/);
+        assert.match(body, /My responsibilities/);
+      }
       if (body.includes("Supporting project")) support++;
       diagrams += body.match(/<figure/g)?.length || 0;
     }
@@ -62,8 +71,8 @@ test("production routes, content and assets", async (t) => {
       assert.match(body, /I selected and implemented Snipcart/);
     }
   }
-  assert.equal(titles.size, 12);
-  assert.equal(descriptions.size, 12);
+  assert.equal(titles.size, 16);
+  assert.equal(descriptions.size, 16);
   assert.deepEqual([studies, support, diagrams], [5, 2, 7]);
   for (const asset of [...assets, "/social.png", "/portrait.png", "/robots.txt"]) await read(asset);
   await read("/digital-resume", 308);

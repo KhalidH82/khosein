@@ -11,21 +11,23 @@ export const metadata = meta({
 });
 const highlights: Metric[] = [
   ...(flagship[0].metric ? [flagship[0].metric] : []),
+  { value: "CMS", label: "Migration planning and URL mapping" },
   { value: "40+", label: "Multi-locale websites supported" },
-  { value: "2,000+", label: "Blog posts covered by migration QA" },
+  { value: "2,000+", label: "WordPress posts covered by Contentful migration QA" },
 ];
 export default function Home() {
   return (
     <>
       <section className="hero">
         <div>
-          <p className="label">Khalid Hosein</p>
+          <p className="label">Khalid Hosein · 6+ years in development</p>
           <h1>
             Full Stack Developer <span>&amp; Headless CMS Architect</span>
           </h1>
           <p className="lead">
-            I build digital platforms that connect structured content, complex product data and search to
-            the applications people use to find, compare and buy products.
+            I architect and build scalable digital platforms that connect structured content, complex
+            product data and integrated services. I specialize in headless CMS architecture, product
+            information management and full-stack development with modern JavaScript frameworks.
           </p>
           <div className="actions">
             <Link className="button" href="/work">
@@ -34,6 +36,7 @@ export default function Home() {
             <Link className="button secondary" href="/resume">
               View Resume
             </Link>
+            <Link href="/lab">Engineering Lab →</Link>
           </div>
         </div>
         <Portrait />
@@ -53,7 +56,7 @@ export default function Home() {
         <Link href="/work">All seven projects →</Link>
       </section>
       <section className="block">
-        <h2>Technical capabilities</h2>
+        <h2>Engineering Specializations</h2>
         <Skills />
       </section>
       <section className="block">

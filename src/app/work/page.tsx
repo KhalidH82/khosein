@@ -1,3 +1,4 @@
+import { SelectedDecisions } from "@/components/evidence";
 import { Projects, Invitation } from "@/components/shared";
 import { supporting } from "@/content/projects";
 import { meta } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default function Work() {
         <h2>Supporting projects</h2>
         <Projects items={supporting} />
       </section>
+      <SelectedDecisions />
       <Invitation />
     </>
   );

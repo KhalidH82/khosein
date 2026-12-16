@@ -594,7 +594,7 @@ figure h3,
     margin-bottom: 2.5rem;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 850px) {
   .bar {
     min-height: 4.4rem;
     gap: 0.55rem;
@@ -716,9 +716,19 @@ figure h3,
   }
 }
 @page {
+  size: letter;
   margin: 14mm;
 }
 @media print {
+  .digital {
+    display: none;
+  }
+  .resume .job li {
+    line-height: 1.26;
+  }
+  .resume section p {
+    margin-top: 1pt;
+  }
   header,
   footer,
   .print,
@@ -825,5 +835,70 @@ figure h3,
   .resume .skills dd {
     display: inline;
     margin-right: 5pt;
+  }
+}
+.caseLink {
+  display: inline-block;
+  margin-top: 1rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 1.25rem;
+  background: var(--surface);
+  padding: 1.4rem;
+  border-radius: 10px;
+}
+.facts dt {
+  font-size: 1.07rem;
+  letter-spacing: 0;
+  margin-bottom: 0.4rem;
+}
+.facts dd {
+  font-size: 0.95rem;
+}
+.decision {
+  border-top: 1px solid var(--line);
+}
+.decision p:last-child {
+  background: var(--surface);
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--accent);
+}
+.try {
+  margin-top: 2rem;
+  padding: 1rem 1.35rem;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+}
+.reading .try p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+.projects article.integration {
+  border-top: 3px solid var(--accent);
+}
+@media (min-width: 581px) {
+  .numbers {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .numbers div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .numbers dt {
+    max-width: 15rem;
+  }
+}
+@media (min-width: 581px) and (max-width: 800px) {
+  .numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  .bar,
+  .bar nav {
+    gap: 1rem;
   }
 }
