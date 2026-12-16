@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><title>Portfolio checks</title><style>iframe{position:absolute;top:200px;left:0;transform-origin:top left;transform:scale(.65);border:0}pre{white-space:pre-wrap}</style>
+<main><h1>Portfolio checks</h1><pre id="result">Running</pre><iframe title="Page under test" height="950"></iframe></main>
+<script type="module">
+const frame=document.querySelector('iframe'), result=document.getElementById('result')
+const pages=Array.from(new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(),'text/xml').querySelectorAll('loc'),loc=>new URL(loc.textContent).pathname)
+const issues=new Set()
+let layouts=0,audits=0
+const initial=localStorage.getItem('theme')
+try{
+ for(const page of [...pages,'/no-such-page']){
+ frame.width='1440'
+ await new Promise(resolve=>{frame.onload=resolve;frame.src=page})
+ const doc=frame.contentDocument
+ await doc.fonts.ready
+ const script=doc.createElement('script')
+ await new Promise(resolve=>{script.onload=resolve;script.src='/axe.js';doc.head.append(script)})
+ for(const width of [1440,1024,768,390,375]){
+ frame.width=String(width)
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+ layouts++
+ if(doc.documentElement.scrollWidth>width)issues.add(`${page} overflow ${width}`)
+ for(const el of doc.querySelectorAll('svg text')){
+ const box=el.previousElementSibling
+ if(box?.tagName==='rect' && el.getBoundingClientRect().width>box.getBoundingClientRect().width)issues.add(`${page} node ${el.textContent}`)
+ }
+ if(width===375||width===1440){
+ const theme=width===375?'dark':'light'
+ doc.documentElement.dataset.theme=theme
+ const a=await frame.contentWindow.axe.run(doc,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+ audits++
+ for(const v of a.violations)issues.add(`${v.id} ${v.nodes[0].target} ${theme} ${v.nodes[0].failureSummary.slice(0,180)}`)
+ }
+ result.textContent=`${layouts} layouts, ${audits} audits. ${[...issues].join('\n')}`
+ }
+ }
+ // Apply the actual print rules in a Letter-width preview with 14 mm margins.
+ frame.width='710'
+ await new Promise(resolve=>{frame.onload=resolve;frame.src='/resume'})
+ const paper=frame.contentDocument
+ const css=paper.createElement('style')
+ css.textContent=Array.from(paper.styleSheets).flatMap(sheet=>Array.from(sheet.cssRules))
+   .filter(rule=>rule.conditionText==='print').flatMap(rule=>Array.from(rule.cssRules,r=>r.cssText)).join('\n')
+ paper.head.append(css)
+ await paper.fonts.ready
+ const split=paper.querySelector('.newpage')
+ const top=split.offsetTop
+ const rest=paper.body.scrollHeight-top
+ const hidden=paper.querySelector('header').offsetHeight===0 && paper.querySelector('.print').offsetHeight===0
+ result.textContent=`Complete. ${result.textContent} Print CSS applied: ${hidden}. Sections: ${top} + ${rest} px (950 px per Letter page).`
+}catch(error){result.textContent=String(error)}
+finally{if(initial===null)localStorage.removeItem('theme');else localStorage.setItem('theme',initial)}
+</script></html>

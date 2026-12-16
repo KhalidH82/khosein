@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { Invitation, Portrait, Projects, Skills, Timeline } from "@/components/shared";
+import { flagship, type Metric } from "@/content/projects";
+import { headline } from "@/content/profile";
+import { meta } from "@/lib/seo";
+export const metadata = meta({
+  path: "/",
+  title: headline,
+  description:
+    "Explore Khalid Hosein’s full-stack work in headless CMS architecture, industrial product information management, search and commerce.",
+});
+const highlights: Metric[] = [
+  ...(flagship[0].metric ? [flagship[0].metric] : []),
+  { value: "40+", label: "Multi-locale websites supported" },
+  { value: "2,000+", label: "Blog posts covered by migration QA" },
+];
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div>
+          <p className="label">Khalid Hosein</p>
+          <h1>
+            Full Stack Developer <span>&amp; Headless CMS Architect</span>
+          </h1>
+          <p className="lead">
+            I build digital platforms that connect structured content, complex product data and search to
+            the applications people use to find, compare and buy products.
+          </p>
+          <div className="actions">
+            <Link className="button" href="/work">
+              Explore My Work <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="button secondary" href="/resume">
+              View Resume
+            </Link>
+          </div>
+        </div>
+        <Portrait />
+      </section>
+      <dl className="numbers">
+        {highlights.map((m) => (
+          <div key={m.label}>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <section className="block">
+        <p className="label">Selected work</p>
+        <h2>Engineering case studies</h2>
+        <Projects />
+        <Link href="/work">All seven projects →</Link>
+      </section>
+      <section className="block">
+        <h2>Technical capabilities</h2>
+        <Skills />
+      </section>
+      <section className="block">
+        <h2>Professional experience</h2>
+        <Timeline />
+        <Link href="/resume">Full resume →</Link>
+      </section>
+      <section className="block">
+        <h2>About me</h2>
+        <p className="lead">
+          I like tracing a problem from the fields an editor fills in to the interface a customer sees.
+          Outside work, I spend time traveling, at the gym and outdoors.
+        </p>
+        <Link href="/about">How I work →</Link>
+      </section>
+      <Invitation />
+    </>
+  );
+}

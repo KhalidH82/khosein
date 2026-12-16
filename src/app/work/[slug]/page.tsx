@@ -1,0 +1,112 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Architecture } from "@/components/diagram";
+import { Stack } from "@/components/shared";
+import { projects, projectBySlug } from "@/content/projects";
+import { diagrams } from "@/content/diagrams";
+import { Schema, base, meta, person } from "@/lib/seo";
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+async function read({ params }: Props) {
+  const { slug } = await params;
+  return projects.find((p) => p.slug === slug) ?? notFound();
+}
+export async function generateMetadata(props: Props) {
+  const p = await read(props);
+  return meta({ title: p.title, path: `/work/${p.slug}`, description: p.summary });
+}
+export default async function Study(props: Props) {
+  const p = await read(props);
+  const url = `${base}/work/${p.slug}`;
+  return (
+    <article className="study block">
+      <Schema
+        data={{
+          "@type": "CreativeWork",
+          name: p.title,
+          description: p.summary,
+          url,
+          author: { "@id": person["@id"] },
+        }}
+      />
+      <Schema
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            ["Home", base],
+            ["Work", `${base}/work`],
+            [p.title, url],
+          ].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+        }}
+      />
+      <Link href="/work">← All work</Link>
+      <p className="label">
+        {p.industry} / {p.category === "flagship" ? "Case study" : "Supporting project"}
+      </p>
+      <h1>{p.title}</h1>
+      <p className="lead">{p.summary}</p>
+      <Stack items={p.stack} />
+      <div className="reading">
+        {p.category === "flagship" && (
+          <nav aria-label="On this page">
+            <strong>In this study</strong>
+            <a href="#role">My role</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#decisions">Decisions</a>
+            <a href="#results">Outcome</a>
+          </nav>
+        )}
+        <div>
+          <h2 id="role">My role</h2>
+          <p>{p.role}</p>
+          <h2>The challenge</h2>
+          <p>{p.challenge}</p>
+          <h2 id="architecture">System architecture</h2>
+          <h3>{p.model.heading}</h3>
+          <p>{p.model.body}</p>
+          {p.figures.map((key) => (
+            <Architecture key={key} diagram={diagrams[key]} />
+          ))}
+          {p.decisions.length > 0 && (
+            <>
+              <h2 id="decisions">Engineering decisions</h2>
+              {p.decisions.map((d) => (
+                <section key={d.title}>
+                  <h3>{d.title}</h3>
+                  <p>{d.detail}</p>
+                </section>
+              ))}
+            </>
+          )}
+          {p.implementation.length > 0 && (
+            <>
+              <h2>Implementation highlights</h2>
+              <ul>
+                {p.implementation.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <h2 id="results">What the platform enables</h2>
+          <p>{p.outcome}</p>
+          <h2>Related work</h2>
+          {p.related.map(projectBySlug).map((r) => (
+            <p key={r.slug}>
+              <Link href={`/work/${r.slug}`}>{r.title} →</Link>
+            </p>
+          ))}
+          <div className="actions">
+            <Link href="/contact" className="button">
+              Get in touch
+            </Link>
+            <Link href="/resume">View resume →</Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
