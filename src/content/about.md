@@ -16,6 +16,12 @@ My agency work has taken me from consumer websites to manufacturing platforms. I
 
 A preview is a useful test of those decisions. Can an editor recognize the fields, change the order of sections and see what a visitor will get? I write guides around those tasks and work with QA, project managers and client stakeholders to check the result.
 
+## Work with clients and developers
+
+In client meetings, I ask what the team needs to do and where the current process gets in the way. I work with design, marketing and engineering to compare integrations, estimate the work and present an approach the client can evaluate.
+
+I also help set coding standards, onboard junior developers and train content teams. Walking an editor through a real publishing task often reveals a field or permission we can simplify.
+
 ## Keep service boundaries clear
 
 I want to know which system owns an answer. A search index can tell someone that a file exists. The application still needs to decide whether that person can download it. Keeping those decisions separate makes it easier to test the rules and change one service at a time.

@@ -1,7 +1,7 @@
-import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import test from "node:test";
 import next from "next";
 
 test("production routes, content and assets", async (t) => {
@@ -59,7 +59,26 @@ test("production routes, content and assets", async (t) => {
       if (body.includes("Supporting project")) support++;
       diagrams += body.match(/<figure/g)?.length || 0;
     }
+    if (!route.startsWith("/lab"))
+      assert.doesNotMatch(body, /10\+ CMS migrations|\b(Jest|Vitest|Cypress|Playwright)\b/i);
+    if (route === "/" || route === "/resume") {
+      assert.match(body, /15,000/);
+    }
     if (route === "/resume") {
+      for (const fact of [
+        "eight Directus CMS implementations from scratch, including four PIM systems",
+        "AI-assisted Python",
+        "Cursor",
+        "Onboard junior developers",
+        "Gather requirements",
+        "August 2022 – Present",
+        "January 2022 – July 2023",
+        "November 2020 – December 2021",
+        "August 2021 – October 2021",
+        "June 2020 – September 2020",
+        "Completed April 2018",
+      ])
+        assert.ok(body.includes(fact), fact);
       assert.match(body, /Print \/ Save as PDF/);
       assert.match(body, /2,000\+/);
       assert.doesNotMatch(body, /\.pdf"/);

@@ -814,6 +814,26 @@ figure h3,
     display: inline;
     margin-right: 6pt;
   }
+  .resume .job h3 {
+    display: block;
+  }
+  .resume .job h3 span {
+    font:
+      10pt Arial,
+      sans-serif;
+  }
+  .resume .job ul {
+    margin: 4pt 0;
+    padding-left: 15pt;
+  }
+  .resume address a[href^="https"] {
+    display: none;
+  }
+  .resume > a.paper {
+    font:
+      10pt Arial,
+      sans-serif;
+  }
   .job .date {
     float: right;
     margin: 0;
@@ -880,7 +900,7 @@ figure h3,
 }
 @media (min-width: 581px) {
   .numbers {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .numbers div {
     flex-direction: column;
@@ -891,9 +911,15 @@ figure h3,
     max-width: 15rem;
   }
 }
-@media (min-width: 581px) and (max-width: 800px) {
+@media (min-width: 581px) and (max-width: 1000px) {
   .numbers {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .numbers div {
+    grid-column: span 2;
+  }
+  .numbers div:nth-last-child(-n + 2) {
+    grid-column: span 3;
   }
 }
 @media (min-width: 851px) and (max-width: 1050px) {

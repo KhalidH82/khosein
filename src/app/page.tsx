@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Invitation, Portrait, Projects, Skills, Timeline } from "@/components/shared";
-import { flagship, type Metric } from "@/content/projects";
 import { headline } from "@/content/profile";
+import { flagship, type Metric } from "@/content/projects";
 import { meta } from "@/lib/seo";
 export const metadata = meta({
   path: "/",
@@ -10,10 +10,11 @@ export const metadata = meta({
     "Explore Khalid Hosein’s full-stack work in headless CMS architecture, industrial product information management, search and commerce.",
 });
 const highlights: Metric[] = [
+  { value: "8", label: "Headless CMS implementations designed from scratch with Directus" },
+  { value: "4", label: "of those 8 were product information management (PIM) systems" },
   ...(flagship[0].metric ? [flagship[0].metric] : []),
-  { value: "CMS", label: "Migration planning and URL mapping" },
   { value: "40+", label: "Multi-locale websites supported" },
-  { value: "2,000+", label: "WordPress posts covered by Contentful migration QA" },
+  { value: "2,000+", label: "Blog posts checked during WordPress-to-Contentful migration" },
 ];
 export default function Home() {
   return (

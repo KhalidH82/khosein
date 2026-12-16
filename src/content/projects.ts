@@ -105,7 +105,7 @@ export const projects: Project[] = [
     summary:
       "A manufacturer’s technical library combines full-site search, exact part lookup and controlled access to downloadable files.",
     role: "I built server routes for search synchronization, Clerk identity mapping and gated downloads within a team developing the Next.js application.",
-    stack: ["Next.js", "Directus", "Meilisearch", "Clerk", "Vitest"],
+    stack: ["Next.js", "Directus", "Meilisearch", "Clerk"],
     challenge:
       "A visitor may find a technical resource through a general query or a specific part number. A matching result says nothing about whether that visitor may download the file. The application needs to answer those two questions independently.",
     model: {

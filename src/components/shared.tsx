@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contact, experience, skills } from "@/content/profile";
-import { projectBySlug, flagship, type Project } from "@/content/projects";
+import { flagship, type Project, projectBySlug } from "@/content/projects";
 import { Architecture } from "./diagram";
 export function Portrait() {
   return (
@@ -97,19 +97,20 @@ export function Projects({ items = flagship }: { items?: Project[] }) {
 export function Timeline({ full = false }: { full?: boolean }) {
   return (
     <div>
-      {experience.slice(0, full ? experience.length : 3).map((job) => (
-        <article className="job" key={job.dates}>
+      {experience.slice(0, full ? experience.length : 3).map((job, index) => (
+        <article className={full && index === 1 ? "job newpage" : "job"} key={job.dates}>
           <div>
             <p className="date">{job.dates}</p>
-            <h3>{job.company}</h3>
+            <h3>
+              {job.company}
+              {full && job.location && <span> · {job.location}</span>}
+            </h3>
             <strong>{job.title}</strong>
           </div>
           {full ? (
             <ul>
-              {job.details.map((d, i) => (
-                <li className={i >= (job.printCount ?? 1) ? "digital" : undefined} key={d}>
-                  {d}
-                </li>
+              {job.details.map((d) => (
+                <li key={d}>{d}</li>
               ))}
             </ul>
           ) : (
@@ -141,6 +142,16 @@ const pillars = [
     "I connect SKU and variant selection with server-side checks so checkout receives the product the customer selected.",
     "industrial-product-commerce-platform",
   ],
+  [
+    "Content Migration & Data Transformation",
+    "I extract legacy content and assets, map fields to new CMS collections and use AI-assisted Python workflows to clean data before importing structured CSV files.",
+    "product-data-selection-platform",
+  ],
+  [
+    "Technical Leadership & Client Consulting",
+    "I gather requirements, estimate work and recommend integrations to clients. I also onboard developers, contribute to coding standards and train editors.",
+    "",
+  ],
 ];
 export function Skills({ full = false }: { full?: boolean }) {
   return (
@@ -157,7 +168,11 @@ export function Skills({ full = false }: { full?: boolean }) {
               <dt>{name}</dt>
               <dd>
                 <p>{focus}</p>
-                <Link href={`/work/${slug}`}>{projectBySlug(slug).title} →</Link>
+                {slug ? (
+                  <Link href={`/work/${slug}`}>{projectBySlug(slug).title} →</Link>
+                ) : (
+                  <Link href="/about">How I work with teams →</Link>
+                )}
               </dd>
             </div>
           ))}
